@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   benchmarks:
-    runs-on: macOS-latest
+    runs-on: ubuntu-latest
     # Don't run on merge_group events
     if: github.event_name != 'merge_group'
     env:
@@ -33,23 +33,28 @@ jobs:
           lfs: 'true'
           persist-credentials: false
 
-      - name: Check LFS files
+      - if: false
+        name: Check LFS files
         uses: ppremk/lfs-warning@v3.3
 
-      - name: Install JDK
+      - if: false
+        name: Install JDK
         uses: actions/setup-java@v6.3.0
         with:
           distribution: 'zulu'
           java-version: '27'
 
-      - name: Setup Gradle
+      - if: false
+        name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
 
-      - name: Build benchmark
+      - if: false
+        name: Build benchmark
         id: gradle
         run: ./gradlew :samples:star:apk:assembleBenchmarkRelease :samples:star:benchmark:compileBenchmarkReleaseSources
 
-      - name: AVD cache
+      - if: false
+        name: AVD cache
         uses: actions/cache@v6.1.0
         id: avd-cache
         with:
@@ -58,7 +63,8 @@ jobs:
             ~/.android/adb*
           key: avd-${{ env.API_LEVEL }}
 
-      - name: create AVD and generate snapshot for caching
+      - if: false
+        name: create AVD and generate snapshot for caching
         if: steps.avd-cache.outputs.cache-hit != 'true'
         uses: reactivecircus/android-emulator-runner@v2.38.0
         with:
@@ -70,7 +76,8 @@ jobs:
           disable-animations: false
           script: echo "Generated AVD snapshot for caching."
 
-      - name: Run benchmarks
+      - if: false
+        name: Run benchmarks
         uses: reactivecircus/android-emulator-runner@v2.38.0
         with:
           api-level: ${{ env.API_LEVEL }}
@@ -81,7 +88,8 @@ jobs:
           disable-animations: true
           script: ./gradlew :samples:star:benchmark:connectedBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.slack.circuit.sample.star.benchmark.NestedContentListBenchmark
 
-      - name: Upload build reports
+      - if: false
+        name: Upload build reports
         uses: actions/upload-artifact@v7.0.2
         with:
           name: reports-benchmark

@@ -1,9 +1,6 @@
 name: Renovate
 
 on:
-  push:
-    branches:
-      - tmp-ci-run
   schedule:
     - cron: "0 8 * * *" # 8am daily
   workflow_dispatch:
